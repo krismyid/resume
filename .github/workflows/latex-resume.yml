@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         
       - name: Setup LaTeX environment
         uses: xu-cheng/latex-action@v3
@@ -24,7 +24,6 @@ jobs:
           latexmk_use_lualatex: false
           working_directory: .
           docker_image: docker.io/texlive/texlive:latest
-          extra_packages: fontawesome5 titlesec enumitem hyperref xcolor setspace qrcode
 
       - name: Compile Motivation Letter
         uses: xu-cheng/latex-action@v3
@@ -34,7 +33,6 @@ jobs:
           latexmk_use_lualatex: false
           working_directory: .
           docker_image: docker.io/texlive/texlive:latest
-          extra_packages: fontawesome5 titlesec enumitem hyperref xcolor setspace
           
       - name: Verify PDF generation
         run: |
@@ -67,7 +65,7 @@ jobs:
           
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         with:
