@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'resume.tex'
+      - 'cover-letter.tex'
       - '.github/workflows/latex-resume.yml'
   workflow_dispatch:  # Allow manual triggering
 
@@ -25,10 +26,10 @@ jobs:
           working_directory: .
           docker_image: docker.io/texlive/texlive:latest
 
-      - name: Compile Motivation Letter
+      - name: Compile Cover Letter
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: motivation-letter.tex
+          root_file: cover-letter.tex
           latexmk_use_xelatex: false
           latexmk_use_lualatex: false
           working_directory: .
@@ -45,23 +46,23 @@ jobs:
             exit 1
           fi
           
-          if [ -f "motivation-letter.pdf" ]; then
-            echo "✅ Motivation Letter PDF generated successfully"
-            ls -la motivation-letter.pdf
-            echo "Motivation Letter PDF size: $(du -h motivation-letter.pdf | cut -f1)"
+          if [ -f "cover-letter.pdf" ]; then
+            echo "✅ Cover Letter PDF generated successfully"
+            ls -la cover-letter.pdf
+            echo "Cover Letter PDF size: $(du -h cover-letter.pdf | cut -f1)"
           else
-            echo "❌ Motivation Letter PDF generation failed"
+            echo "❌ Cover Letter PDF generation failed"
             exit 1
           fi
           
       - name: Rename PDFs to unique filenames
         run: |
           mv resume.pdf "Christian_Windi_Utomo_DevOps_SRE_Resume.pdf"
-          mv motivation-letter.pdf "Christian_Windi_Utomo_Motivation_Letter.pdf"
+          mv cover-letter.pdf "Christian_Windi_Utomo_Cover_Letter.pdf"
           echo "📄 Resume PDF renamed to: Christian_Windi_Utomo_DevOps_SRE_Resume.pdf"
-          echo "📄 Motivation Letter PDF renamed to: Christian_Windi_Utomo_Motivation_Letter.pdf"
+          echo "📄 Cover Letter PDF renamed to: Christian_Windi_Utomo_Cover_Letter.pdf"
           ls -la "Christian_Windi_Utomo_DevOps_SRE_Resume.pdf"
-          ls -la "Christian_Windi_Utomo_Motivation_Letter.pdf"
+          ls -la "Christian_Windi_Utomo_Cover_Letter.pdf"
           
       - name: Create Release
         id: create_release
@@ -94,16 +95,16 @@ jobs:
             
           files: |
             Christian_Windi_Utomo_DevOps_SRE_Resume.pdf
-            Christian_Windi_Utomo_Motivation_Letter.pdf
+            Christian_Windi_Utomo_Cover_Letter.pdf
             resume.tex
-            motivation-letter.tex
+            cover-letter.tex
           
       - name: Success notification
         run: |
           echo "🎉 Documents successfully built and released!"
           echo "📄 Resume PDF: Christian_Windi_Utomo_DevOps_SRE_Resume.pdf"
-          echo "📄 Motivation Letter PDF: Christian_Windi_Utomo_Motivation_Letter.pdf"
+          echo "📄 Cover Letter PDF: Christian_Windi_Utomo_Cover_Letter.pdf"
           echo "🏷️  Release tag: resume-v${{ github.run_number }}"
           echo "📊 Resume size: $(du -h Christian_Windi_Utomo_DevOps_SRE_Resume.pdf | cut -f1)"
-          echo "📊 Motivation Letter size: $(du -h Christian_Windi_Utomo_Motivation_Letter.pdf | cut -f1)"
+          echo "📊 Cover Letter size: $(du -h Christian_Windi_Utomo_Cover_Letter.pdf | cut -f1)"
           echo "🔗 Check releases page for download links" 
